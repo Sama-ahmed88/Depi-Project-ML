@@ -7,3 +7,4 @@ transcripts/
 __pycache__/
 ml_models/sentiment_model/
 ml_models/rag_data/*.npy
+keyapi_groq.txt
