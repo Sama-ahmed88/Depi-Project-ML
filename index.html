@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sada · Complaint Intelligence</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Cairo:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070605;color:#f1ebe2;font-family:'Inter Tight','Cairo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.glass{background:linear-gradient(180deg,rgba(255,244,225,.055),rgba(255,244,225,.018));border:1px solid rgba(255,230,190,.1);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a79c90}
+.navlink{font-size:14px;color:#b9aea1;padding:12px 4px}
+.navlink:hover{color:#f6efe4}
+.tab{border:0;background:transparent;color:#a79c90;font:500 14px 'Inter Tight',sans-serif;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer}
+.tab.on{background:rgba(255,244,225,.11);color:#f6efe4}
+.chip{border:1px solid rgba(255,230,190,.14);background:rgba(255,244,225,.03);color:#d9cfc2;font:500 13px 'Inter Tight',sans-serif;padding:0 14px;min-height:44px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:rgba(255,180,84,.6)}
+.chip.on{border-color:#ffb454;color:#ffb454;background:rgba(255,180,84,.08)}
+.btn-main{border:0;background:#f6efe4;color:#14100a;font:600 15px 'Inter Tight',sans-serif;padding:0 26px;min-height:48px;border-radius:999px;cursor:pointer;box-shadow:0 0 0 rgba(255,170,70,0);transition:box-shadow .25s}
+.btn-main:hover{box-shadow:0 0 36px rgba(255,170,70,.55)}
+.btn-ghost{border:1px solid rgba(255,230,190,.16);background:rgba(255,244,225,.03);color:#f1ebe2;font:500 14px 'Inter Tight',sans-serif;padding:0 20px;min-height:44px;border-radius:999px;display:inline-flex;align-items:center}
+.btn-ghost:hover{border-color:rgba(255,180,84,.6)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 12px 'JetBrains Mono',monospace;padding:6px 11px;border-radius:999px;border:1px solid;letter-spacing:.05em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.u-critical{color:#ff7a6b;border-color:rgba(255,122,107,.4);background:rgba(255,90,77,.1)}
+.u-high{color:#ffa94d;border-color:rgba(255,169,77,.4);background:rgba(255,169,77,.1)}
+.u-medium{color:#e6d27a;border-color:rgba(230,210,122,.35);background:rgba(230,210,122,.08)}
+.u-low{color:#62d6c4;border-color:rgba(98,214,196,.35);background:rgba(98,214,196,.08)}
+.s-neg{color:#ff8f82;border-color:rgba(255,143,130,.35);background:rgba(255,143,130,.08)}
+.s-neu{color:#c4b9ac;border-color:rgba(196,185,172,.3);background:rgba(196,185,172,.06)}
+.segs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.seg{display:block;height:6px;border-radius:2px;background:rgba(255,244,225,.1)}
+.seg.on{background:#ffb454}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.st{flex:1 1 84px;min-width:0;padding:10px;border-radius:12px;border:1px solid rgba(255,230,190,.08);font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#a79c90;display:flex;flex-direction:column;gap:8px}
+.st b{display:block;width:100%;height:2px;border-radius:2px;background:rgba(255,244,225,.1)}
+.done .st b{background:#ffb454;box-shadow:0 0 12px rgba(255,170,70,.7)}
+.done .st.skip b{background:rgba(255,244,225,.1);box-shadow:none}
+.run .st b{animation:lit .5s forwards}
+.run .st:nth-child(2) b{animation-delay:.25s}
+.run .st:nth-child(3) b{animation-delay:.5s}
+.run .st:nth-child(4) b{animation-delay:.75s}
+.run .st:nth-child(5) b{animation-delay:1s}
+.run .st.skip b{animation:none}
+@keyframes lit{to{background:#ffb454;box-shadow:0 0 12px rgba(255,170,70,.7)}}
+.sk{height:14px;border-radius:6px;background:linear-gradient(90deg,rgba(255,244,225,.05),rgba(255,244,225,.15),rgba(255,244,225,.05));background-size:200% 100%;animation:sh 1.2s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+.drop{width:100%;border:1.5px dashed rgba(255,200,130,.3);background:rgba(255,180,84,.04);border-radius:16px;padding:22px;color:#d9cfc2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:120px;justify-content:center}
+.drop:hover{border-color:rgba(255,180,84,.7)}
+.kw{font-family:'Cairo','Inter Tight',sans-serif;font-size:14px;padding:5px 12px;border-radius:8px;background:rgba(255,244,225,.06);color:#e7ddd0}
+.step{display:inline-flex;align-items:center;gap:8px;font:500 13px 'Inter Tight',sans-serif;padding:7px 12px;border-radius:10px;border:1px solid rgba(255,230,190,.1);color:#d9cfc2}
+.step.ok{color:#62d6c4;border-color:rgba(98,214,196,.35)}
+.step.miss{color:#ff8f82;border-color:rgba(255,143,130,.4);background:rgba(255,143,130,.07)}
+textarea{resize:none}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.run .st b,.sk{animation:none}}
+</style>
+</helmet>
+
+<div style="position:relative;overflow:hidden;background:#070605">
+
+  <!-- atmosphere: horizon limb + light shaft -->
+  <div aria-hidden="true" style="position:absolute;left:50%;top:640px;width:2600px;height:2600px;margin-left:-1300px;border-radius:50%;background:radial-gradient(circle at 50% 0%,#150e07 0,#070605 42%);box-shadow:0 -1px 0 rgba(255,214,160,.6),0 -26px 90px rgba(255,150,40,.3),inset 0 34px 100px rgba(255,160,50,.18);pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;top:0;left:62%;width:620px;height:760px;margin-left:-310px;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,200,115,.95),rgba(255,140,40,.4) 45%,rgba(255,120,30,0) 92%);clip-path:polygon(36% 0,64% 0,57% 100%,43% 100%);filter:blur(24px)"></div>
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,225,170,0) 0,rgba(255,225,170,0) 5px,rgba(255,225,170,.4) 5px,rgba(255,225,170,.4) 6px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%);clip-path:polygon(39% 0,61% 0,55% 100%,45% 100%);opacity:.65"></div>
+    <div style="position:absolute;top:-90px;left:50%;margin-left:-220px;width:440px;height:210px;background:radial-gradient(closest-side,rgba(255,205,125,.95),rgba(255,205,125,0));filter:blur(30px)"></div>
+  </div>
+
+  <div style="position:relative;max-width:1200px;margin:0 auto;padding-left:max(16px,32px);padding-right:max(16px,32px)">
+
+    <!-- nav -->
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:20px">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px" aria-label="Sada home">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 7.5 16.5 11.4 24 12C16.5 12.6 12.6 16.5 12 24C11.4 16.5 7.5 12.6 0 12C7.5 11.4 11.4 7.5 12 0Z" fill="#ffb454"></path></svg>
+        <span style="font-size:21px;font-weight:600;letter-spacing:-.02em">Sada</span>
+        <span class="eyebrow" style="padding-left:12px;border-left:1px solid rgba(255,230,190,.15)">Complaint Intelligence</span>
+      </a>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px">
+        <a class="navlink" href="#console" style="color:#f6efe4">Submit a complaint</a>
+        <a class="navlink" href="#why">How it works</a>
+        <a class="navlink" href="#privacy">Privacy</a>
+        <a class="btn-ghost" href="dashboard.html">Manager dashboard</a>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <div style="padding-top:64px;padding-bottom:70px;max-width:760px">
+      <div style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,230,190,.14);background:rgba(255,244,225,.04)">
+        <span dir="rtl" style="font-family:'Cairo',sans-serif;font-size:15px;color:#ffb454">اكتب زي ما بتتكلم</span>
+        <span style="width:1px;height:14px;background:rgba(255,230,190,.2)"></span>
+        <span class="eyebrow">Type it your way</span>
+      </div>
+      <h1 style="margin:28px 0 0;font-size:clamp(46px,7.2vw,96px);line-height:.98;letter-spacing:-.04em;font-weight:500;background:linear-gradient(180deg,#f8f1e6 25%,#8d8174 105%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-wrap:balance">Say it the way you say it.</h1>
+      <p style="margin:6px 0 0;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.02em;color:#ffb454">We'll take it from there.</p>
+      <p style="margin:30px 0 0;max-width:520px;font-size:18px;line-height:1.55;color:#b9aea1">Egyptian Arabic, English, Arabizi or a mix of all three. Paste the text or upload the call. Your complaint is read, sent to the right team and answered in seconds.</p>
+      <div style="margin-top:26px;display:flex;align-items:center;gap:10px;color:#a79c90;font-size:14px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffb454" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        Phone numbers and national IDs are removed before anything is saved.
+      </div>
+    </div>
+
+    <!-- console -->
+    <div id="console" style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+
+      <!-- input -->
+      <div class="glass" style="flex:1 1 460px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+          <div role="group" aria-label="Input type" style="display:inline-flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,230,190,.08)">
+            <button type="button" class="{{tabTextClass}}" onClick="{{onTabText}}">Type or paste</button>
+            <button type="button" class="{{tabAudioClass}}" onClick="{{onTabAudio}}">Upload a call</button>
+          </div>
+          <span class="eyebrow">AR · EN · Mixed · Arabizi</span>
+        </div>
+
+        <sc-if value="{{tabText}}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label for="complaint-text" class="eyebrow">Your complaint</label>
+            <textarea id="complaint-text" rows="6" dir="auto" value="{{inputText}}" onChange="{{onInput}}" style="width:100%;border-radius:16px;border:1px solid rgba(255,230,190,.12);background:rgba(0,0,0,.35);color:#f6efe4;padding:18px;font:400 20px/1.6 'Cairo','Inter Tight',sans-serif"></textarea>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span class="eyebrow">Try an example</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{samples}}" as="s" hint-placeholder-count="3">
+                <button type="button" class="{{s.chipClass}}" onClick="{{s.pick}}">{{s.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{tabAudio}}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="drop" id="audio-drop" aria-label="Choose a call recording">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffb454" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>
+            <span style="font-size:16px;font-weight:500">Drop a call recording here</span>
+            <span style="font-size:13px;color:#a79c90">WAV, MP3 or M4A · one channel per speaker</span>
+          </button>
+          <div style="border-radius:16px;border:1px solid rgba(255,230,190,.1);background:rgba(0,0,0,.3);padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <span class="mono" style="font-size:13px;color:#f6efe4">call_0417.wav</span>
+              <span class="mono" style="font-size:12px;color:#a79c90">04:21 · 2 channels · 16 kHz mono</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="eyebrow" style="width:66px;flex:none">Customer</span>
+              <svg viewBox="0 0 240 40" style="flex:1;min-width:0;height:40px" aria-hidden="true"><path stroke="#ffb454" stroke-width="2.4" stroke-linecap="round" fill="none" d="M3 17V23M9 14V26M15 11V29M21 15V25M27 8V32M33 4V36M39 10V30M45 16V24M51 18V22M57 13V27M63 6V34M69 2V38M75 9V31M81 14V26M87 17V23M93 12V28M99 7V33M105 11V29M111 15V25M117 18V22M123 16V24M129 10V30M135 5V35M141 3V37M147 8V32M153 13V27M159 17V23M165 14V26M171 11V29M177 6V34M183 10V30M189 15V25M195 18V22M201 17V23M207 12V28M213 9V31M219 13V27M225 16V24M231 18V22M237 17V23"></path></svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="eyebrow" style="width:66px;flex:none">Agent</span>
+              <svg viewBox="0 0 240 40" style="flex:1;min-width:0;height:40px" aria-hidden="true"><path stroke="#b9aea1" stroke-width="2.4" stroke-linecap="round" fill="none" d="M3 18V22M9 17V23M15 15V25M21 12V28M27 14V26M33 17V23M39 18V22M45 18V22M51 16V24M57 11V29M63 8V32M69 12V28M75 15V25M81 17V23M87 18V22M93 14V26M99 10V30M105 7V33M111 11V29M117 15V25M123 17V23M129 18V22M135 18V22M141 16V24M147 13V27M153 9V31M159 6V34M165 10V30M171 14V26M177 17V23M183 18V22M189 15V25M195 12V28M201 14V26M207 16V24M213 18V22M219 17V23M225 15V25M231 17V23M237 18V22"></path></svg>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:auto">
+          <button type="button" class="btn-main" onClick="{{onAnalyze}}">{{analyzeLabel}}</button>
+          <span style="font-size:13px;color:#a79c90">Takes about two seconds.</span>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div class="glass" style="flex:1 1 460px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:20px;box-shadow:0 -30px 90px -40px rgba(255,150,40,.35)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+          <span class="eyebrow">Routing result</span>
+          <span class="mono" style="font-size:12px;color:#a79c90">{{statusLine}}</span>
+        </div>
+
+        <div class="steps {{stepsClass}}">
+          <sc-for list="{{pipeline}}" as="p" hint-placeholder-count="5">
+            <div class="st {{p.cls}}"><b></b>{{p.name}}</div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{isRunning}}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px;padding-top:6px">
+            <div class="sk" style="width:46%;height:30px"></div>
+            <div class="sk" style="width:100%"></div>
+            <div class="sk" style="width:84%"></div>
+            <div class="sk" style="width:92%"></div>
+            <div class="sk" style="width:60%"></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isDone}}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between">
+            <div style="min-width:0">
+              <div class="eyebrow">Category</div>
+              <div style="font-size:42px;font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-top:6px">{{r.category}}</div>
+              <div style="margin-top:6px;font-size:14px;color:#b9aea1">Sent to <span style="color:#ffb454">{{r.dept}}</span></div>
+            </div>
+            <div style="width:190px;max-width:100%">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="eyebrow">Confidence</span><span class="mono" style="font-size:13px">{{r.conf}}%</span></div>
+              <div class="segs">
+                <sc-for list="{{r.confSegs}}" as="g" hint-placeholder-count="10"><i class="seg {{g.cls}}"></i></sc-for>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{r.fallback}}" hint-placeholder-val="{{ false }}">
+            <div style="border-radius:12px;border:1px solid rgba(255,180,84,.35);background:rgba(255,180,84,.07);padding:12px 14px;font-size:13px;line-height:1.5;color:#e9d6b8">The model was unsure, so the category was decided from three similar past cases. Flagged <span class="mono" style="color:#ffb454">rag_fallback</span>.</div>
+          </sc-if>
+
+          <div style="display:flex;flex-wrap:wrap;gap:22px 34px">
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Urgency</span><span class="pill {{r.urgClass}}"><i class="dot"></i>{{r.urg}}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Sentiment</span><span class="pill {{r.sentClass}}"><i class="dot"></i>{{r.sent}}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Language</span><span class="mono" style="font-size:13px;padding:6px 0">{{r.lang}}</span></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span class="eyebrow">Keywords</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{r.keywords}}" as="k" hint-placeholder-count="4"><span class="kw" dir="auto">{{k}}</span></sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{showCompliance}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="eyebrow">Agent script</span><span class="mono" style="font-size:12px;color:#ffa94d">5 of 7 steps · 71%</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{script}}" as="c" hint-placeholder-count="7"><span class="step {{c.cls}}">{{c.name}}</span></sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="border-radius:16px;border:1px solid rgba(255,230,190,.1);background:rgba(0,0,0,.32);padding:18px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="eyebrow" style="color:#ffb454">Suggested reply</span><span class="mono" style="font-size:11px;color:#a79c90">{{r.sources}}</span></div>
+            <p dir="rtl" style="margin:0;font-family:'Cairo',sans-serif;font-size:18px;line-height:1.85;color:#f1ebe2">{{r.reply}}</p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span class="eyebrow">Similar past cases</span>
+            <sc-for list="{{r.similar}}" as="c" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid rgba(255,230,190,.07)">
+                <span class="mono" style="font-size:12px;color:#a79c90;width:64px;flex:none">{{c.id}}</span>
+                <span style="font-size:14px;flex:1;min-width:0">{{c.cat}}</span>
+                <div class="segs" style="width:110px;flex:none"><sc-for list="{{c.segs}}" as="g" hint-placeholder-count="10"><i class="seg {{g.cls}}"></i></sc-for></div>
+                <span class="mono" style="font-size:12px;width:34px;text-align:right">{{c.sim}}%</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- why -->
+    <div id="why" style="padding-top:110px;display:flex;flex-direction:column;gap:36px">
+      <div style="max-width:640px">
+        <div class="eyebrow">Built for how Egypt writes</div>
+        <h2 style="margin:14px 0 0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:500;text-wrap:balance">Nothing is translated. Nothing is guessed.</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div class="glass" style="flex:1 1 320px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="kw" dir="rtl" style="font-size:16px">النت بايظ</span>
+            <span class="kw" style="font-family:'Inter Tight',sans-serif">my internet is down</span>
+            <span class="kw" style="font-family:'Inter Tight',sans-serif">el net bayez</span>
+            <span class="kw" dir="auto" style="font-size:16px">النت slow جدا</span>
+          </div>
+          <div style="font-size:20px;font-weight:500;letter-spacing:-.02em">Reads every way people type</div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#b9aea1">Egyptian Arabic, English, Arabizi and typos go straight to the models as written. No translation step to lose the meaning.</p>
+        </div>
+        <div id="privacy" class="glass" style="flex:1 1 320px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:18px">
+          <div class="mono" style="font-size:13px;line-height:1.9;color:#b9aea1;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,230,190,.08)">
+            <div style="color:#7d7367">raw</div>
+            <div>call me on 01012345678</div>
+            <div style="color:#7d7367;margin-top:4px">saved</div>
+            <div>call me on <span style="color:#ffb454">[PHONE]</span></div>
+          </div>
+          <div style="font-size:20px;font-weight:500;letter-spacing:-.02em">Private before it is stored</div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#b9aea1">Phone numbers, national IDs and names are removed first. The database, the logs and the reply writer only ever see the cleaned text.</p>
+        </div>
+        <div class="glass" style="flex:1 1 320px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,230,190,.08)">
+            <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color:#a79c90">policy snippets</span><span class="mono" style="font-size:12px;color:#ffb454">2</span></div>
+            <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color:#a79c90">similar past cases</span><span class="mono" style="font-size:12px;color:#ffb454">3</span></div>
+            <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:12px;color:#a79c90">answers from outside these</span><span class="mono" style="font-size:12px;color:#ffb454">0</span></div>
+          </div>
+          <div style="font-size:20px;font-weight:500;letter-spacing:-.02em">Replies grounded in policy</div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#b9aea1">The suggested reply is written only from the team's own policy snippets and the closest solved cases, in the language you used.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:96px;padding-top:26px;padding-bottom:40px;border-top:1px solid rgba(255,230,190,.08);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <span style="font-size:13px;color:#8d8379">Sada · sample interface for the EG Arabic Complaint &amp; Call Quality Intelligence project. All data shown is made up.</span>
+      <span class="mono" style="font-size:12px;color:#8d8379">Whisper · XLM-RoBERTa · ChromaDB · FastAPI</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1760}}'>
+class Component extends DCLogic {
+  state = { tab: 'text', sample: 0, stage: 'done', text: null };
+
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  run() {
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ stage: 'done' }), 1500);
+  }
+
+  renderVals() {
+    const S = this.state;
+    const segs = (n) => Array.from({ length: 10 }, (_, i) => ({ cls: i < Math.round(n / 10) ? 'on' : '' }));
+    const data = [
+      {
+        label: 'Egyptian Arabic',
+        text: 'النت وحش جدا من امبارح والراوتر بيفصل كل شوية. كلمتكم 3 مرات ومحدش رد عليا!',
+        category: 'Internet', conf: 94, dept: 'Technical Support', sent: 'Negative', urg: 'High', lang: 'Arabic', fallback: false,
+        keywords: ['النت', 'الراوتر', 'بيفصل', 'محدش رد'],
+        reply: 'أهلاً بحضرتك، نعتذر جداً عن انقطاع الإنترنت. حولنا شكوتك للدعم الفني بأولوية عالية، وهيتواصلوا مع حضرتك خلال ٤ ساعات. لحد ما يتصلوا بيك، جرّب تفصل الراوتر ٣٠ ثانية وتشغله تاني.',
+        sources: 'from 2 policy snippets',
+        similar: [{ id: 'C-18842', cat: 'Internet', sim: 91 }, { id: 'C-17310', cat: 'Internet', sim: 87 }, { id: 'C-19126', cat: 'Technical Support', sim: 79 }]
+      },
+      {
+        label: 'Arabizi',
+        text: '3ayez a3raf leh etkhasam meny 150 gneh mn el ra2sid w ana mesh moshtarek fe ay baqa',
+        category: 'Billing', conf: 88, dept: 'Billing', sent: 'Negative', urg: 'Medium', lang: 'Arabizi', fallback: false,
+        keywords: ['etkhasam', '150 gneh', 'ra2sid', 'baqa'],
+        reply: 'أهلاً بحضرتك، هنراجع الخصم ده فوراً. لو الخصم اتعمل من غير اشتراك في باقة، المبلغ هيرجع لرصيد حضرتك خلال ٣ أيام عمل. ممكن تبعتلنا رقم الخط عشان نكمل المراجعة؟',
+        sources: 'from 1 policy snippet',
+        similar: [{ id: 'C-19877', cat: 'Billing', sim: 89 }, { id: 'C-16204', cat: 'Billing', sim: 84 }, { id: 'C-18010', cat: 'Payment', sim: 72 }]
+      },
+      {
+        label: 'Arabic + English',
+        text: 'جالي SMS بيقول إني كسبت جايزة وطلب مني الـ code اللي وصلني. is this a scam?',
+        category: 'Fraud', conf: 58, dept: 'Fraud / Security', sent: 'Neutral', urg: 'Critical', lang: 'Mixed', fallback: true,
+        keywords: ['SMS', 'جايزة', 'code', 'scam'],
+        reply: 'أهلاً بحضرتك، الرسالة دي غالباً محاولة احتيال. من فضلك متبعتش الكود لأي حد وتجاهل الرسالة. حولنا بلاغك لفريق الأمان وهيتواصلوا معاك خلال ساعة.',
+        sources: 'from 2 policy snippets',
+        similar: [{ id: 'C-17788', cat: 'Fraud', sim: 93 }, { id: 'C-18455', cat: 'Fraud', sim: 90 }, { id: 'C-15932', cat: 'Fraud', sim: 85 }]
+      }
+    ];
+    const cur = data[S.sample];
+    const r = Object.assign({}, cur, {
+      confSegs: segs(cur.conf),
+      urgClass: 'u-' + cur.urg.toLowerCase(),
+      sentClass: cur.sent === 'Negative' ? 's-neg' : 's-neu',
+      similar: cur.similar.map((c) => Object.assign({}, c, { segs: segs(c.sim) }))
+    });
+    const audio = S.tab === 'audio';
+    const running = S.stage === 'running';
+    const missing = ['Verification', 'Confirm'];
+    const script = ['Greeting', 'Verification', 'Understand', 'Troubleshoot', 'Solution', 'Confirm', 'Closing'].map((n) => ({ name: n, cls: missing.indexOf(n) > -1 ? 'miss' : 'ok' }));
+    const pipeline = ['Transcribe', 'Clean + redact', 'Classify', 'Retrieve', 'Save'].map((n, i) => ({ name: n, cls: i === 0 && !audio ? 'skip' : '' }));
+    return {
+      tabText: !audio,
+      tabAudio: audio,
+      tabTextClass: 'tab' + (!audio ? ' on' : ''),
+      tabAudioClass: 'tab' + (audio ? ' on' : ''),
+      onTabText: () => this.setState({ tab: 'text' }),
+      onTabAudio: () => this.setState({ tab: 'audio' }),
+      inputText: S.text !== null ? S.text : cur.text,
+      onInput: (e) => this.setState({ text: e.target.value }),
+      samples: data.map((d, i) => ({
+        label: d.label,
+        chipClass: 'chip' + (i === S.sample ? ' on' : ''),
+        pick: () => { this.setState({ sample: i, text: null, stage: 'running' }); this.run(); }
+      })),
+      onAnalyze: () => { this.setState({ stage: 'running' }); this.run(); },
+      analyzeLabel: running ? 'Analyzing…' : 'Analyze complaint',
+      isRunning: running,
+      isDone: !running,
+      statusLine: running ? 'working…' : 'done in 1.8 s · saved as C-20432',
+      stepsClass: running ? 'run' : 'done',
+      pipeline,
+      showCompliance: audio && !running,
+      script,
+      r
+    };
+  }
+}
+</script>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Sada Complaint Intelligence",
+  "type": "static frontend prototype",
+  "entry": "index.html",
+  "pages": [
+    "index.html",
+    "dashboard.html",
+    "complaint.html"
+  ]
+}
