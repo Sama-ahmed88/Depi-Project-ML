@@ -1,0 +1,18 @@
+# --- backend ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pydantic>=2.6
+python-multipart>=0.0.9
+python-dotenv>=1.0
+pytest>=8.0
+httpx>=0.27
+
+# --- models ---
+openai>=1.40            # department LLM (Groq)
+torch>=2.2              # sentiment (MARBERT)
+transformers>=4.40      # sentiment (MARBERT)
+faster-whisper>=1.0     # only because asr_sentiment.py (sentiment) imports it; ASR itself is Groq now
+pandas>=2.0             # notebook normalize_text + RAG CSV
+groq>=0.9               # ASR (Whisper Large V3) + RAG answer generation
+sentence-transformers>=3.0   # RAG embeddings (BAAI/bge-m3)
