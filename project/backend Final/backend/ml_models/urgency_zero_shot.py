@@ -6,7 +6,7 @@ Same model, same labels and same hypothesis template as the notebook. Only the b
 """
 from transformers import pipeline
 
-MODEL_NAME = 'MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7'
+MODEL_NAME = 'UBC-NLP/MARBERTv2'
 labels = ['low', 'medium', 'high', 'critical']
 HYPOTHESIS_TEMPLATE = 'The urgency of this support ticket is {}.'
 
