@@ -49,7 +49,7 @@ def _load_department():
     try:
         from ml_models.department_llm import DepartmentClassifier
 
-        model = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
+        model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
         _dept_clf = DepartmentClassifier(
             api_key=os.environ["GROQ_API_KEY"],
             model=model,
